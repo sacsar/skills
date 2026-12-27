@@ -11,7 +11,7 @@ Actively build and sharpen the project's domain model as you design. This is the
 
 Decide this before writing anything.
 
-- The repo already has `GLOSSARY.md`, `GLOSSARY-MAP.md`, `CONTEXT.md` or `docs/adr/`: use those. An existing `CONTEXT.md` is the glossary.
+- The repo already has `GLOSSARY.md`, `GLOSSARY-MAP.md`, `CONTEXT.md` or `docs/adr/`, or has `docs/agents/domain.md` from the full setup: use the layout under File structure (and follow `domain.md`). An existing `CONTEXT.md` is the glossary.
 - Otherwise: write `.scratch/GLOSSARY.md` and `.scratch/adr/` at the repo root. Read them from there too. Add nothing elsewhere in the repo unless the user asks. `.scratch/` must stay uncommitted: after writing there, check that `jj st` (or `git status`) does not list it, and if it does, add `.scratch/` to `.git/info/exclude`.
 
 Below, `GLOSSARY.md` and `docs/adr/` mean whichever location this picks.

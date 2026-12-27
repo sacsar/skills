@@ -1,10 +1,17 @@
 ---
-name: my-to-spec
-description: "Turn the current conversation into a spec and save it as a local file: no interview, just synthesis of what you've already discussed."
+name: to-spec
+description: "Turn the current conversation into a spec and save it to the repo's issue tracker, or a local file: no interview, just synthesis of what you've already discussed."
 disable-model-invocation: true
 ---
 
 This skill takes the current conversation context and codebase understanding and produces a spec. Do NOT interview the user; just synthesize what you already know.
+
+## Where the spec goes
+
+- The repo has `docs/agents/issue-tracker.md`: it uses the full setup. Publish to the tracker that file describes, and apply the `ready-for-agent` label, using the string in `docs/agents/triage-labels.md` if that file exists.
+- Otherwise: save it to `.scratch/<feature-slug>/spec.md` at the repo root. `.scratch/` must stay uncommitted: after writing there, check that `jj st` (or `git status`) does not list it, and if it does, add `.scratch/` to `.git/info/exclude`.
+
+Never tell the user to run the setup.
 
 ## Process
 
@@ -14,7 +21,7 @@ This skill takes the current conversation context and codebase understanding and
 
 Check with the user that these seams match their expectations.
 
-3. Write the spec using the template below, then save it to `.scratch/<feature-slug>/spec.md` at the repo root and tell the user the path. `.scratch/` must stay uncommitted: after writing there, check that `jj st` (or `git status`) does not list it, and if it does, add `.scratch/` to `.git/info/exclude`.
+3. Write the spec using the template below, then save it as described under Where the spec goes and tell the user where it is.
 
 <spec-template>
 
