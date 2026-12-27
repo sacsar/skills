@@ -7,6 +7,15 @@ description: Build and sharpen a project's domain model. Use when discussing cod
 
 Actively build and sharpen the project's domain model as you design. This is the *active* discipline: challenging terms, inventing edge-case scenarios, and writing the glossary and decisions down the moment they crystallise. (Merely *reading* `GLOSSARY.md` for vocabulary is not this skill: that's a one-line habit any skill can do. This skill is for when you're changing the model, not just consuming it.)
 
+## Where to write
+
+Decide this before writing anything.
+
+- The repo already has `GLOSSARY.md`, `GLOSSARY-MAP.md`, `CONTEXT.md` or `docs/adr/`: use those. An existing `CONTEXT.md` is the glossary.
+- Otherwise: write `.scratch/GLOSSARY.md` and `.scratch/adr/` at the repo root. Read them from there too. Add nothing elsewhere in the repo unless the user asks. `.scratch/` must stay uncommitted: after writing there, check that `jj st` (or `git status`) does not list it, and if it does, add `.scratch/` to `.git/info/exclude`.
+
+Below, `GLOSSARY.md` and `docs/adr/` mean whichever location this picks.
+
 ## File structure
 
 Most repos have a single [bounded context](https://martinfowler.com/bliki/BoundedContext.html), in the DDD sense:
